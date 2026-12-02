@@ -7,12 +7,11 @@ We recommend adding the ability to run a subset of the comparisons for testing p
 
 # Comparison 1 - backtracking search
 
-# Backtracking search scenario 1 - Project requires 75 man hours to complete. 
-# There are 2 full-time and 1 part-time workers available to complete project work.
-# What are all of the ways this work can be broken up between these three workers?
-estimated_hours = 75
-
-available_resources = {40, 40, 20}
+# Backtracking search scenario: Project 1 requires 75 hours to complete. There are 4 project tasks.
+# An app (30 hours), an automation (20 hours), a report (25 hours), and documentation (5 hours). 
+# Project 2 has 2 project tasks, an app (25 hours), and a report (5 hours). Apps must be completed first,
+# and documentation must be completed last. What is the optimal way to allocate available hours?
+estimated_hours = 110
 
 
 
