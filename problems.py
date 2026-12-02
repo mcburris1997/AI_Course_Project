@@ -2,7 +2,7 @@
 This file will contain your the code for your problems. 
 '''
 
-# Problem
+# Problems
 # Creating a digital solution that requires a combination of apps, automations, reports, datasets, documentation, and trainings.
 # Each component takes a certain number of hours to complete. Datasets need to be done first, apps, automations, and reports need to be done second and can be done at the same time,
 # documentation comes next, then trainings comes last.
