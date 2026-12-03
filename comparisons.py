@@ -8,23 +8,13 @@ import numpy as np
 
 # Comparison 1 - backtracking search
 
-# Backtracking search scenario: Project 1 requires 75 hours to complete. There are 4 project tasks.
-# An app (30 hours), an automation (20 hours), a report (25 hours), and documentation (5 hours). 
-# Project 2 has 2 project tasks, an app (25 hours), and a report (5 hours). Apps must be completed first,
-# and documentation must be completed last. What is the optimal way to allocate available hours?
-estimated_hours = 110
+# Backtracking search scenario: A developer has 40 hours in a work week, and 4 projects to allocate time to.
+# Project a is highest priority, project b and c are equal in priority, and project d is lowest priority.
 
-# Sudoku implementation
+hours = 40
 
-# set initial values
-puzzle = np.random.randint(1, 9, (9, 9))
-
-print(puzzle)
-print(puzzle[1, 2])
-
-#for row in puzzle:
-    #print(" ".join(map(str, row)))
-
+project_a = 0
+project_b = 0
 
 
 
@@ -50,3 +40,4 @@ print(puzzle[1, 2])
 # https://www.itdojo.com/blog/using-percent-sign-in-python/
 # https://www.google.com/search?q=modulus+meaning
 # https://www.youtube.com/watch?v=tvP_FZ-D9Ng
+# https://www.youtube.com/watch?v=eAFcj_2quWI
