@@ -14,10 +14,17 @@ import numpy as np
 # and documentation must be completed last. What is the optimal way to allocate available hours?
 estimated_hours = 110
 
-# Soduku implementation
-initial_state = np.random.randint(0, 9, (9, 9))
-for row in initial_state:
-    print(" ".join(map(str, row)))
+# Sudoku implementation
+
+# set initial values
+puzzle = np.random.randint(1, 9, (9, 9))
+
+print(puzzle)
+print(puzzle[1, 2])
+
+#for row in puzzle:
+    #print(" ".join(map(str, row)))
+
 
 
 
@@ -35,3 +42,11 @@ for row in initial_state:
 # https://www.youtube.com/watch?v=L0NxT2i-LOY
 # https://www.geeksforgeeks.org/dsa/sudoku-backtracking-7/
 # https://www.statology.org/numpy-random-matrix/
+# https://www.geeksforgeeks.org/python/python-string-join-method/
+# https://www.w3schools.com/python/ref_func_map.asp
+# https://www.w3schools.com/python/ref_func_str.asp
+# https://www.w3schools.com/python/ref_func_range.asp
+# https://www.w3schools.com/python/trypython.asp?filename=demo_ref_range
+# https://www.itdojo.com/blog/using-percent-sign-in-python/
+# https://www.google.com/search?q=modulus+meaning
+# https://www.youtube.com/watch?v=tvP_FZ-D9Ng
