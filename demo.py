@@ -65,11 +65,7 @@ if __name__ == "__main__":
 
     for v in res:
         print(" + ".join(map(str, v)))
-    print(f" there are {len(res)} combinations")
-
-# Notes
-# I was completely unsure how to practically implement this in python. 
-
+    print(f" there are {len(res)} combinations") 
 
 # Sources
 # https://www.geeksforgeeks.org/dsa/combinational-sum/
