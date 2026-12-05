@@ -14,7 +14,29 @@ algorithm and one player uses another. If your problem is snake, you might show 
 # Brief demonstration of my project
 
 # Function that takes 2 inputs - workers and project_hours
-def fun(workers, project_hours):
+def main_fun(possible_hours = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
+                 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
+                 21, 22, 23, 24, 25, 26, 27, 28, 29, 30,
+                 31, 32, 33, 34, 35, 36, 37, 38, 39, 40], project_hours = 40):
+    output = []
+    length = len(possible_hours)
+
+    def backtracking_fun(combination, start):
+        if sum(combination) == possible_hours:
+            output.append(combination[:])
+            return
+
+        if sum(combination) > possible_hours:
+            return
+
+        for index in range(start, length):
+            combination.append(possible_hours[index])
+            backtracking_fun(combination, [index])
+            combination.pop()
+    backtracking_fun([], 0)
+    return output
+
+
     
 
 
@@ -22,3 +44,5 @@ def fun(workers, project_hours):
 # https://www.geeksforgeeks.org/python/python-user-defined-functions/
 # https://www.geeksforgeeks.org/dsa/combinational-sum/
 # https://www.geeksforgeeks.org/dsa/backtracking-algorithm-in-python/
+# https://www.youtube.com/watch?v=utBw5FbYswk
+# https://la60312.medium.com/leetcode-39-combination-sum-79df7114879a
