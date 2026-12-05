@@ -13,36 +13,72 @@ algorithm and one player uses another. If your problem is snake, you might show 
 
 # Brief demonstration of my project
 
-# Function that takes 2 inputs - workers and project_hours
-def main_fun(possible_hours = [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10,
-                 11, 12, 13, 14, 15, 16, 17, 18, 19, 20,
-                 21, 22, 23, 24, 25, 26, 27, 28, 29, 30,
-                 31, 32, 33, 34, 35, 36, 37, 38, 39, 40], project_hours = 40):
-    output = []
-    length = len(possible_hours)
+# Backtracking demonstration showing how backtracking can be used to find all the combinations of ways
+# to break up an 8 hour workday by hour long chunks.
 
-    def backtracking_fun(combination, start):
-        if sum(combination) == possible_hours:
-            output.append(combination[:])
-            return
+# Define function that generates all array combinations that sum to the defined target
+def makeCombination(arr, remSum, cur, res, index):
+    if remSum == 0:
+        res.append(list(cur))
+        return
 
-        if sum(combination) > possible_hours:
-            return
+    # Handle scenario when the remaining sum is less than 0
+    # or if the index is greater than or equal to the array length
+    if remSum < 0 or index >= len(arr):
+        return
 
-        for index in range(start, length):
-            combination.append(possible_hours[index])
-            backtracking_fun(combination, [index])
-            combination.pop()
-    backtracking_fun([], 0)
-    return output
+    # Append the current element to the combination
+    cur.append(arr[index])
 
+    # Continue with making combinations with the same index
+    makeCombination(arr, remSum - arr[index], cur, res, index)
 
-    
+    # Removes the latest element from the combination
+    cur.pop()
+    makeCombination(arr, remSum, cur, res, index + 1)
+
+# Function designed to find every combination of elements 
+# in the arrary that sum to the defined target
+def targetSumComb(arr, target):
+
+    # Store combinations
+    cur = []
+
+    # Store valid combinations
+    res = []
+    makeCombination(arr, target, cur, res, 0)
+
+    return res
+
+# __name__ is a special variable. See referenced source for more information.
+if __name__ == "__main__":
+
+    # Define the array and target values. For my scenario, I'm interested in how many
+    # ways an 8 hour work day can be broken down into hour long chunks. That is why my
+    # array contains numbers 1-8 and my target is 8. These values can be adjusted, for 
+    # example, to get the same information by week, to only allow for 2 hour chunks of time
+    # to be allocated instead of 1, ...
+    arr = [1, 2, 3, 4, 5, 6, 7, 8]
+    target = 8
+
+    res = targetSumComb(arr, target)
+
+    for v in res:
+        print(" + ".join(map(str, v)))
+    print(f" there are {len(res)} combinations")
+
+# Notes
+# I was completely unsure how to practically implement this in python. 
 
 
 # Sources
-# https://www.geeksforgeeks.org/python/python-user-defined-functions/
 # https://www.geeksforgeeks.org/dsa/combinational-sum/
+# https://www.geeksforgeeks.org/python/python-user-defined-functions/
 # https://www.geeksforgeeks.org/dsa/backtracking-algorithm-in-python/
 # https://www.youtube.com/watch?v=utBw5FbYswk
 # https://la60312.medium.com/leetcode-39-combination-sum-79df7114879a
+# https://www.youtube.com/watch?v=GBKI9VSKdGg
+# https://medium.com/@PythonicPioneer/combination-sum-and-its-variations-in-python-36c783aa9d22
+# https://www.merriam-webster.com/dictionary/recur
+# https://www.geeksforgeeks.org/python/python-list-pop-method/
+# https://www.geeksforgeeks.org/python/__name__-a-special-variable-in-python/
